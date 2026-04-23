@@ -504,3 +504,9 @@ hr.code-separator {
   @include u-margin-y(4);
   @include u-margin-x(0);
 }
+
+.usa-card__img--svg img {
+  object-fit: contain;
+  padding-left: units(3);
+  padding-right: units(3);
+}

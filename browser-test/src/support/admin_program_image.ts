@@ -152,11 +152,11 @@ export class AdminProgramImage {
     await expect(this.page.locator(this.tooLargeErrorLocator)).toBeHidden()
   }
 
-  /** Expects that the program card preview does not contain an image. */
-  async expectNoImagePreview() {
+  /** Expects that the program card preview contains the default image. */
+  async expectDefaultImagePreview() {
     await expect(
       this.page.locator('.cf-application-card').locator('img'),
-    ).toHaveCount(0)
+    ).toHaveAttribute('alt', 'CiviForm Logo')
   }
 
   /** Expects that the program card preview contains an image. */

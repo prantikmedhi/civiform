@@ -781,7 +781,7 @@ test.describe('applicant program index page', () => {
     })
 
     await test.step('validate screenshot mobile', async () => {
-      await page.setViewportSize({width: 360, height: 800})
+      await page.setViewportSize({width: 360, height: 900})
       await validateScreenshot(
         page,
         'applicant-homepage-right-to-left-mobile',
@@ -899,8 +899,11 @@ test.describe('applicant program index page with images', () => {
       await applicantQuestions.gotoApplicantHomePage()
     })
 
-    await test.step('Expect the program card to not show the image when in My Applications section', async () => {
-      await expect(page.locator('.cf-application-card img')).toBeHidden()
+    await test.step('Expect the program card to show the default logo image when in My Applications section', async () => {
+      await expect(page.locator('.cf-application-card img')).toHaveAttribute(
+        'alt',
+        'CiviForm Logo',
+      )
     })
   })
 

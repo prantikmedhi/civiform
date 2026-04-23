@@ -466,6 +466,12 @@ main {
   }
 }
 
+.usa-card__img--svg img {
+  object-fit: contain;
+  padding-left: units(3);
+  padding-right: units(3);
+}
+
 .cf-application-card {
   display: grid;
 }

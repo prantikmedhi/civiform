@@ -58,22 +58,26 @@
 <!-- Standard Card -->
 <li
   th:fragment="card (card, sectionType)"
-  th:with="showImage=(${sectionType != 'MY_APPLICATIONS' and card.imageSourceUrl().isPresent() and not #strings.isEmpty(card.imageSourceUrl().get())})"
+  th:with="hasImage=(${sectionType != 'MY_APPLICATIONS' and card.imageSourceUrl().isPresent() and not #strings.isEmpty(card.imageSourceUrl().get())})"
   class="usa-card cf-application-card"
-  th:classappend="${showImage} ? usa-card--header-first : '' "
+  xmlns:cf="https://civiform.us/2024/html/image"
 >
   <div class="usa-card__container">
     <div
       th:replace="~{applicant/programindex/ProgramCardsFragment :: cardTitle(${card})}"
     ></div>
 
-    <!-- Optional image -->
-    <div th:if="${showImage}" class="usa-card__media">
+    <!-- Card image -->
+    <div class="usa-card__media">
       <div class="usa-card__img add-aspect-16x9">
         <img
+          th:if="${hasImage}"
           th:src="${card.imageSourceUrl().get()}"
           th:alt="${card.altText().orElse('')}"
         />
+        <div th:if="${!hasImage}" class="bg-blue usa-card__img--svg">
+          <cf:svg name="cvf-logo" alt="CiviForm Logo" />
+        </div>
       </div>
     </div>
 

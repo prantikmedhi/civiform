@@ -35,8 +35,8 @@ test.describe('Admin can manage program image', () => {
         await validateScreenshot(page, 'program-image-none')
       })
 
-      await test.step('Verify preview without image', async () => {
-        await adminProgramImage.expectNoImagePreview()
+      await test.step('Verify preview with default image', async () => {
+        await adminProgramImage.expectDefaultImagePreview()
         await adminProgramImage.expectProgramPreviewCard(
           programName,
           programDescription,
@@ -91,7 +91,7 @@ test.describe('Admin can manage program image', () => {
           'admin-program-image-card-preview-with-tags',
         )
 
-        await adminProgramImage.expectNoImagePreview()
+        await adminProgramImage.expectDefaultImagePreview()
         await adminProgramImage.expectProgramPreviewCard(
           programName,
           programDescription,
@@ -467,7 +467,7 @@ test.describe('Admin can manage program image', () => {
         page,
         adminProgramImage.imageRemovedToastMessage(),
       )
-      await adminProgramImage.expectNoImagePreview()
+      await adminProgramImage.expectDefaultImagePreview()
     })
   })
 })
