@@ -84,6 +84,7 @@ export class ToastController {
 
     // Add the content string.
     const contentContainer = document.createElement('span')
+    contentContainer.classList.add('min-w-0', 'flex-1', 'break-words')
     contentContainer.textContent = message.content
     toastMessage.appendChild(contentContainer)
 
