@@ -62,10 +62,11 @@ public class CiviFormSessionStoreFactory implements SessionStoreFactory {
   }
 
   public SessionStore newSessionStore() {
-    // This is a weird one.  :)  The cookie session store refuses to serialize any
-    // classes it doesn't explicitly trust.  A bug in pac4j interacts badly with
-    // sbt's autoreload, so we have a little workaround here.  configure() gets called on every
-    // startup,
+    var primaryJson = new org.pac4j.core.util.serializer.JsonSerializer();
+
+    // The fallback JavaSerializer still has the trust-list dedupe bug that interacts
+    // badly with sbt's autoreload: a bug in pac4j interacts badly with sbt's autoreload, so we have
+    // a little workaround here.  configure() gets called on every startup,
     // but the JAVA_SERIALIZER object is only initialized on initial startup.
     // So, on a second startup, we'll add the CiviFormProfileData a second time.  The
     // trusted classes set should dedupe CiviFormProfileData against the old CiviFormProfileData,
@@ -73,13 +74,17 @@ public class CiviFormSessionStoreFactory implements SessionStoreFactory {
     // which triggers the bug.  So, we just clear the classes, which will be empty
     // on first startup and will contain the profile on subsequent startups,
     // so that it's always safe to add the profile.
-    // We will need to do this for every class we want to store in the cookie.
-    var serializer = new org.pac4j.core.util.serializer.JavaSerializer();
-    serializer.clearTrustedClasses();
-    serializer.addTrustedClass(CiviFormProfileData.class);
+    // This whole block (including the legacyFallback wiring) is removed together with the
+    // fallback in the follow-up cleanup issue tracked alongside the Shiro / legacy AES fallback
+    // removal.
+    var legacyFallback = new org.pac4j.core.util.serializer.JavaSerializer();
+    legacyFallback.clearTrustedClasses();
+    legacyFallback.addTrustedClass(CiviFormProfileData.class);
+
+    var composed = new FallbackSerializer(primaryJson, legacyFallback);
 
     var sessionStore = new PlayCookieSessionStore(encrypter);
-    sessionStore.setSerializer(serializer);
+    sessionStore.setSerializer(composed);
     return sessionStore;
   }
 

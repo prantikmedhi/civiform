@@ -119,8 +119,13 @@ public class CiviFormProfileData extends CommonProfile {
   /* In pac4j 5, there was a deprecated "permissions" field in the profile. This was removed
    * in pac4j 6. Because pac4j doesn't automatically handle this (arg), we override the
    * readExternal function here to skip over that field if we find it. This isn't great, but
-   * it preserves existing sessions. When we move to pac4j 7, we should remove this (assuming
-   * they haven't messed with the profile objects yet again).
+   * it preserves existing sessions.
+   *
+   * As of the JsonSerializer migration, this override only executes on the legacy
+   * JavaSerializer fallback decode path (cookies issued by pre-migration deploys). Both
+   * this method and the serialVersionUID constant above are removed together with the
+   * JavaSerializer fallback in the follow-up cleanup issue tracked alongside the Shiro /
+   * legacy AES fallback removal.
    *
    * pac4j 5: https://github.com/pac4j/pac4j/blob/40681a51ecd674415e7024a286f2558b4c2cf125/pac4j-core/src/main/java/org/pac4j/core/profile/BasicUserProfile.java#L473-L483
    * pac4j 6: https://github.com/pac4j/pac4j/blob/294dc121432533cb7e81d0cf57c5cfebf6641953/pac4j-core/src/main/java/org/pac4j/core/profile/BasicUserProfile.java#L409-L418
